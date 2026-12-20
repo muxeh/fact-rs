@@ -206,6 +206,12 @@ impl ImuPreintegrator {
         self.cov = A * self.cov * A.transpose() + B_Q_BT;
     }
 
+    /// Predict the state at the end of the integrated measurements from the
+    /// state at their start, using the bias in the given state
+    pub fn predict(&self, x1: &ImuState) -> ImuState {
+        self.delta.predict(x1)
+    }
+
     /// Build a corresponding factor
     ///
     /// This consumes the preintegrator and returns a

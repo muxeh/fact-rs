@@ -1,8 +1,7 @@
 #![doc = include_str!("README.md")]
 
 mod newtypes;
-pub(crate) use newtypes::ImuState;
-pub use newtypes::{Accel, AccelUnbiased, Gravity, Gyro, GyroUnbiased};
+pub use newtypes::{Accel, AccelUnbiased, Gravity, Gyro, GyroUnbiased, ImuState};
 
 mod delta;
 
